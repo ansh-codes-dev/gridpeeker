@@ -19,6 +19,9 @@ No need to click the checkboxes every time:
 - L = toggle labels
 - K = toggle child boxes
 - R = refresh (handy if the page loads new stuff)
+- M = minimize/expand the floating panel
+- H = hide/show the floating panel (nice for screenshots)
+- 0 = reset overlay opacity to 100%
 - Esc = close everything
 
 ## How to try it
