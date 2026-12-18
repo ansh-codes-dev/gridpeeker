@@ -26,13 +26,13 @@
 
   var bar = document.createElement('div');
   bar.id = 'gp-bar';
-  bar.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483647;background:#181818;color:#eee;border:1px solid #444;padding:8px 10px;width:190px;font:12px monospace;';
+ bar.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483647;background:#181818;color:#eee;border:1px solid #444;padding:8px 10px;width:190px;font:12px monospace;';
   bar.innerHTML =
     '<div style="display:flex;justify-content:space-between;margin-bottom:6px;">' +
           '<b>GridPeeker</b>' +
           '<span>' +
-            '<button id="gp-r" style="background:#333;color:#fff;border:0;cursor:pointer;margin-right:4px;">↻</button>' +
-            '<button id="gp-x" style="background:#333;color:#fff;border:0;cursor:pointer;">x</button>' +
+          '<button id="gp-r" title="Refresh" style="background:#333;color:#fff;border:0;border-radius:3px;cursor:pointer;margin-right:4px;">↻</button>' +
+                  '<button id="gp-x" title="Close (Esc)" style="background:#333;color:#fff;border:0;border-radius:3px;cursor:pointer;">x</button>' +
           '</span>' +
         '</div>' +
     '<div><label><input type="checkbox" id="gp-g" checked> <span style="color:#ff3b5c">■</span> Grid</label></div>' +
@@ -129,7 +129,18 @@
   }
 
   function onKey(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if (e.key === 'Escape') c.stop();
+      if (e.key === 'g' || e.key === 'G') {
+        showGrid = !showGrid;
+        document.getElementById('gp-g').checked = showGrid;
+        onScroll();
+      }
+      if (e.key === 'f' || e.key === 'F') {
+        showFlex = !showFlex;
+        document.getElementById('gp-f').checked = showFlex;
+        onScroll();
+      }
     }
 
     c.stop = function () {

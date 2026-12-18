@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GridPeeker Bookmarklet</title>
+  <meta name="description" content="Lightweight CSS Grid and Flexbox overlay bookmarklet." />
   <style>
     body {
       font-family: monospace;
@@ -66,33 +67,52 @@
         button.copy-btn:hover { background: #333; }
         footer { margin-top: 30px; font-size: 12px; color: #777; }
         footer a { color: #aaa; }
+        @media (max-width: 500px) {
+            .demo-grid { grid-template-columns: 1fr;}
+        }
       </style>
 </head>
 <body>
-  <h1>GridPeeker <small style="color:#666;font-size:14px;">v1.0</small>
+ <h1>GridPeeker <small style="color:#666;font-size:14px;">v1.0</small></h1>
   <p>A lightweight bookmarklet that outlines CSS Grid and Flexbox layouts, child boxes, flex direction, and gaps on any webpage.</p>
 
   <p><strong>Install:</strong> Drag this button to your browser's bookmarks bar:</p>
   <p>
     <a id="bm" class="btn" href="#">GridPeeker</a>
     <button id="copy-btn" class="copy-btn">Copy code</button>
+    <button id="try-btn" class="copy-btn">Try here</button>
   </p>
-
+  <div id="bm-size" style="font-size:12px;color:#777;margin-top:-6px;"></div>
   <div class="box">
     <strong>Quick test:</strong> Drag the button above to your bookmarks bar, then click it right here to see the grid and flex boxes below light up. Press <code>Esc</code> to close.
-    <div class="demo-grid">
+    <p style="font-size:12px;color:#aaa;margin:10px 0 0;">
+          <span style="color:#ff3b5c;">■ dashed</span> = Grid &nbsp;|&nbsp;
+          <span style="color:#00d26a;">■ solid</span> = Flex
+        </p>
+        <div class="demo-grid">
       <div class="cell">Grid 1</div>
       <div class="cell">Grid 2</div>
       <div class="cell">Grid 3</div>
     </div>
     <div class="demo-flex">
-      <div class="cell">Flex A</div>
-      <div class="cell">Flex B</div>
-    </div>
+          <div class="cell">Flex A</div>
+          <div class="cell">Flex B</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div class="cell">Flex Col 1</div>
+          <div class="cell">Flex Col 2</div>
+        </div>
   </div>
+  <div class="box">
+      <strong>Shortcuts:</strong>
+      <code>Esc</code> close &middot;
+      <code>G</code> toggle Grid &middot;
+      <code>F</code> toggle Flex &middot;
+      <code>↻</code> refresh
+    </div>
 
   <footer>
-      Source on <a href=" https://github.com/ansh-codes-dev/gridpeeker">Github</a>
+   Source on <a href="https://github.com/ansh-codes-dev/gridpeeker">GitHub</a>
   </footer>
 
   <script>
@@ -103,7 +123,14 @@
       .then(function (txt) {
         bmCode = txt.trim();
         document.getElementById('bm').href = bmCode;
+        document.getElementById('bm-size').textContent = 'Bundle size: ' + (bmCode.length / 1024).toFixed(1) + ' KB';
       });
+
+    document.getElementById('try-btn').onclick = function () {
+      var s = document.createElement('script');
+      s.src = '/src/main.js';
+      document.body.appendChild(s);
+    };
 
     document.getElementById('copy-btn').onclick = function () {
           if (!bmCode) return;
@@ -111,7 +138,7 @@
           navigator.clipboard.writeText(bmCode);
           btn.textContent = 'Copied!';
           setTimeout(function () { btn.textContent = 'Copy code'; }, 2000);
-        };
-  </footer>
-</body>
+                  };
+            </script>
+          </body>
 </html>
