@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GridPeeker Bookmarklet</title>
   <meta name="description" content="Lightweight CSS Grid and Flexbox overlay bookmarklet." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='1' width='6' height='6' fill='%23ff3b5c'/><rect x='9' y='1' width='6' height='6' fill='%23ff3b5c'/><rect x='1' y='9' width='14' height='6' fill='%2300d26a'/></svg>" />
   <style>
     body {
       font-family: monospace;
@@ -78,7 +79,7 @@
 
   <p><strong>Install:</strong> Drag this button to your browser's bookmarks bar:</p>
   <p>
-    <a id="bm" class="btn" href="#">GridPeeker</a>
+<a id="bm" class="btn" href="#" title="Drag this to your bookmarks bar">GridPeeker</a>
     <button id="copy-btn" class="copy-btn">Copy code</button>
     <button id="try-btn" class="copy-btn">Try here</button>
   </p>
@@ -105,11 +106,29 @@
   </div>
   <div class="box">
       <strong>Shortcuts:</strong>
-      <code>Esc</code> close &middot;
-      <code>G</code> toggle Grid &middot;
-      <code>F</code> toggle Flex &middot;
-      <code>↻</code> refresh
+      <code>G</code> Grid &middot;
+      <code>F</code> Flex &middot;
+      <code>L</code> Labels &middot;
+      <code>K</code> Kids &middot;
+      <code>R</code> Refresh &middot;
+      <code>H</code> Hide Panel &middot;
+      <code>0</code> Reset Opacity &middot;
+      <code>Esc</code> Close
     </div>
+
+    <div class="box">
+        <strong>Nested layout test:</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;background:#222;padding:8px;border:1px solid #333;">
+            <span style="background:#333;padding:4px 8px;">Tag 1</span>
+            <span style="background:#333;padding:4px 8px;">Tag 2</span>
+            <span style="background:#333;padding:4px 8px;">Tag 3</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;background:#222;padding:8px;border:1px solid #333;">
+            Flex inside Grid
+          </div>
+        </div>
+      </div>
 
   <footer>
    Source on <a href="https://github.com/ansh-codes-dev/gridpeeker">GitHub</a>
