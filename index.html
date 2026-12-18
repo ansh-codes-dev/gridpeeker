@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridPeeker Bookmarklet</title>
+  <style>
+    body {
+      font-family: monospace;
+      max-width: 580px;
+      margin: 60px auto;
+      padding: 0 20px;
+      background: #121212;
+      color: #eee;
+      line-height: 1.6;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #ff3b5c;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: grab;
+    }
+    .box {
+      border: 1px solid #333;
+      padding: 14px;
+      margin-top: 24px;
+      background: #181818;
+    }
+    code {
+      background: #262626;
+      padding: 2px 5px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .demo-flex {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .cell {
+      background: #222;
+      border: 1px solid #333;
+      padding: 12px;
+      text-align: center;
+      flex: 1;
+    }
+    a.btn:hover { background: #e02e4d; }
+        button.copy-btn {
+          margin-left: 10px;
+          padding: 10px 14px;
+          background: #262626;
+          color: #eee;
+          border: 1px solid #444;
+          border-radius: 4px;
+          font-family: monospace;
+          cursor: pointer;
+        }
+        button.copy-btn:hover { background: #333; }
+        footer { margin-top: 30px; font-size: 12px; color: #777; }
+        footer a { color: #aaa; }
+      </style>
+</head>
+<body>
+  <h1>GridPeeker <small style="color:#666;font-size:14px;">v1.0</small>
+  <p>A lightweight bookmarklet that outlines CSS Grid and Flexbox layouts, child boxes, flex direction, and gaps on any webpage.</p>
+
+  <p><strong>Install:</strong> Drag this button to your browser's bookmarks bar:</p>
+  <p>
+    <a id="bm" class="btn" href="#">GridPeeker</a>
+    <button id="copy-btn" class="copy-btn">Copy code</button>
+  </p>
+
+  <div class="box">
+    <strong>Quick test:</strong> Drag the button above to your bookmarks bar, then click it right here to see the grid and flex boxes below light up. Press <code>Esc</code> to close.
+    <div class="demo-grid">
+      <div class="cell">Grid 1</div>
+      <div class="cell">Grid 2</div>
+      <div class="cell">Grid 3</div>
+    </div>
+    <div class="demo-flex">
+      <div class="cell">Flex A</div>
+      <div class="cell">Flex B</div>
+    </div>
+  </div>
+
+  <footer>
+      Source on <a href=" https://github.com/ansh-codes-dev/gridpeeker">Github</a>
+  </footer>
+
+  <script>
+
+    var bmCode = '';
+    fetch('./dist/bookmarklet.txt')
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        bmCode = txt.trim();
+        document.getElementById('bm').href = bmCode;
+      });
+
+    document.getElementById('copy-btn').onclick = function () {
+          if (!bmCode) return;
+          var btn = this;
+          navigator.clipboard.writeText(bmCode);
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = 'Copy code'; }, 2000);
+        };
+  </footer>
+</body>
+</html>
