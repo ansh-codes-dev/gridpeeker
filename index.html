@@ -147,7 +147,7 @@
 
     document.getElementById('try-btn').onclick = function () {
       var s = document.createElement('script');
-      s.src = '/src/main.js';
+      s.src = './src/main.js?t=' + Date.now();
       document.body.appendChild(s);
     };
 
